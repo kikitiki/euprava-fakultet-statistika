@@ -1,0 +1,30 @@
+services:
+  fakultet-db:
+    image: mysql:8.4
+    container_name: fakultet-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: fakultet_db
+      MYSQL_USER: euprava
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - fakultet-data:/var/lib/mysql
+
+  statistika-db:
+    image: mysql:8.4
+    container_name: statistika-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: statistika_db
+      MYSQL_USER: euprava
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:3309:3306"
+    volumes:
+      - statistika-data:/var/lib/mysql
+
+volumes:
+  fakultet-data:
+  statistika-data:
