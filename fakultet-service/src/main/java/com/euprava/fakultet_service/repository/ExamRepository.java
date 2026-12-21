@@ -1,6 +1,7 @@
 package com.euprava.fakultet_service.repository;
 
 import com.euprava.fakultet_service.model.Exam;
+import com.euprava.fakultet_service.model.ExamResultStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -38,5 +39,17 @@ public interface ExamRepository extends JpaRepository<Exam,Long> {
             @Param("professorId") Long professorId,
             @Param("startTime") LocalDateTime startTime,
             @Param("endTime") LocalDateTime endTime);
+
+    @Query("""
+    SELECT COUNT(r) > 0
+    FROM ExamResult r
+    WHERE r.examRegistration.student.id = :studentId
+    AND r.examRegistration.exam.subject.id = :subjectId
+    AND r.status = :status
+    """)
+    boolean hasStudentPassedSubject(
+            @Param("studentId") Long studentId,
+            @Param("subjectId") Long subjectId,
+            @Param("status") ExamResultStatus status);
 
 }
