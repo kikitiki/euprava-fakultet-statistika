@@ -64,7 +64,7 @@ public class ExamRegistrationService {
         Subject subject = exam.getSubject();
 
         // 4. Provera perioda prijave ispita
-        if (now.isBefore(examPeriod.getRegistrationEnd())
+        if (now.isBefore(examPeriod.getRegistrationStart())
                 || now.isAfter(examPeriod.getRegistrationEnd())
         ) {
             throw new BusinessRuleException(
@@ -99,11 +99,16 @@ public class ExamRegistrationService {
 
         // 8. Provera da li je predmet vec polozen
 
-        boolean alreadyPassed = examRepository
-                .hasStudentPassedSubject(
+        boolean alreadyPassed = examResultRepository
+                .existsByExamRegistrationStudentIdAndExamRegistrationExamSubjectIdAndStatus(
                         student.getId(),
                         subject.getId(),
                         ExamResultStatus.PASSED);
+
+        if (alreadyPassed) {
+            throw new BusinessRuleException(
+                    "Student je vec polozio ovaj predmet!");
+        }
 
         // 9. Provera duple prijave ispita
 
